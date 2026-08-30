@@ -1,0 +1,14 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+import './styles/index.css';
+import './styles/responsive.css';
+import './styles/polish.css';
+import './styles/landing.css';
+import './styles/compare.css';
+import './styles/mood.css';
+import './styles/roulette.css';
+import './styles/theme.css';
+import './styles/chat.css';
+ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>);

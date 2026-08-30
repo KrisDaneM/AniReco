@@ -1,0 +1,36 @@
+/* Global dark + white interface theme. Anime artwork remains untouched. */
+::selection{background:rgba(255,255,255,.2);color:#fff}
+html{scrollbar-color:rgba(255,255,255,.22) transparent}
+*::-webkit-scrollbar{width:9px;height:9px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border:2px solid transparent;border-radius:9px;background-clip:padding-box}*::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.35);border:2px solid transparent;background-clip:padding-box}
+body{background:radial-gradient(circle at 65% -10%,rgba(255,255,255,.035),transparent 36%),var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid rgba(255,255,255,.65);outline-offset:3px}
+a{color:var(--accent-subtle)}a:hover{color:#fff}
+.brand{color:#fff}.brand strong{background:none;color:#cbd5e1}.brand svg{color:#fff}
+.eyebrow,.page-heading .eyebrow,.hero-content>small,.detail-copy>small{color:#e5e7eb}
+.btn.primary{color:#050816;background:#fff;border-color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.28)}.btn.primary:hover{background:#e5e7eb;transform:translateY(-1px)}
+.btn.secondary{color:#fff;background:transparent;border-color:rgba(255,255,255,.2)}.btn.secondary:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.35)}
+.sidebar{background:linear-gradient(180deg,#070b18,#080c1a 70%,#070b18);border-color:rgba(255,255,255,.1)}
+.sidebar nav a,.sidebar nav button{color:rgba(255,255,255,.68)}.sidebar nav svg,.mobile-menu nav svg,.bottom-nav svg{color:rgba(255,255,255,.6)}
+.sidebar nav a:hover,.sidebar nav button:hover{color:#fff;background:rgba(255,255,255,.05)}.sidebar nav a:hover svg,.sidebar nav button:hover svg{color:#fff}
+.sidebar nav a.active{color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}.sidebar nav a.active svg{color:#fff}.sidebar nav a.active:before{background:#fff}
+.insight{border-color:rgba(255,255,255,.1)}.insight strong,.insight button{color:#e5e7eb}
+.mobile-header,.bottom-nav{border-color:rgba(255,255,255,.1)}.bottom-nav a{color:rgba(255,255,255,.55)}.bottom-nav a.active,.bottom-nav a.active svg{color:#fff}.mobile-menu nav a.active{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.07)}
+.searchbox,.compare-search-field{border-color:rgba(255,255,255,.1)}.searchbox>svg,.compare-search-field>svg{color:rgba(255,255,255,.6)}.searchbox:focus-within,.compare-search-field:focus-within{border-color:rgba(255,255,255,.35);box-shadow:0 0 0 3px rgba(255,255,255,.04)}
+.search-results,.compare-results{border-color:rgba(255,255,255,.16)}.search-results>button:hover,.search-results>button.active,.compare-results>button:hover,.compare-results>button.active{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+.hero-content h1 em{color:#fff}.explore-hero:after{background:linear-gradient(110deg,transparent 50%,rgba(255,255,255,.035))}
+.category-row,.mood-panel,.filters,.compare-search,.match-picker,.compare-col,.compare-empty,.comparison-table,.metadata,.themes,.people-grid>div{border-color:rgba(255,255,255,.1)}
+.category-row button,.anime-card>a:first-of-type{border-color:rgba(255,255,255,.08)}.category-row button:hover,.anime-card:hover>a:first-of-type{border-color:rgba(255,255,255,.24);box-shadow:0 8px 30px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.05)}
+.category-row .neutral svg,.section-head>button{color:#fff}
+.rank{color:#050816;background:rgba(255,255,255,.94)}.heart,.heart.active{color:#fff}.anime-title:hover{color:#fff}
+.mood-list button>span{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.18)!important;background:rgba(5,8,22,.55)}.mood-list button:hover>span,.mood-list button.selected>span{color:#fff!important;border-color:#fff!important;background:rgba(255,255,255,.08);box-shadow:0 0 18px rgba(255,255,255,.12)}
+.filters select,.mood-filters select,.roulette-fields select{border-color:rgba(255,255,255,.12)}.filters select:focus,.mood-filters select:focus,.roulette-fields select:focus{border-color:rgba(255,255,255,.35)}
+.state>svg,.empty-state svg{color:rgba(255,255,255,.65)}
+.tabs button.active:after{background:#fff}.chips span{border-color:rgba(255,255,255,.1)}.chips span.shared,.favorite{border-color:rgba(255,255,255,.3);color:#fff!important}
+.compare-panel.active{border-color:rgba(255,255,255,.3);background:linear-gradient(145deg,rgba(255,255,255,.035),var(--panel) 45%)}.compare-actions button,.compare-swap{border-color:rgba(255,255,255,.2)}.compare-swap:hover{border-color:rgba(255,255,255,.4)}.comparison-row{border-color:rgba(255,255,255,.08)}.comparison-row .stronger{color:#fff;background:rgba(255,255,255,.07)}
+.match-score{color:#050816;background:#fff}.match-reason{color:#cbd5e1}.selected-anime button,.close,.icon-btn{color:#fff;border:1px solid rgba(255,255,255,.12)}
+.skeleton{background:linear-gradient(100deg,#0b1124 35%,#1a2030 50%,#0b1124 65%);background-size:200% 100%}
+.landing-ring-light{background:radial-gradient(ellipse at 72% 34%,rgba(255,255,255,.075),rgba(255,255,255,.025) 28%,transparent 61%)}.landing-horizon-light{background:radial-gradient(ellipse at 69% 70%,rgba(255,255,255,.06),rgba(255,255,255,.02) 31%,transparent 63%)}.landing-color-wash{background:linear-gradient(120deg,transparent 38%,rgba(255,255,255,.012),rgba(255,255,255,.025),rgba(255,255,255,.012),transparent 92%);background-size:180% 180%}
+.gradient-text{color:#fff;background:none;-webkit-text-fill-color:#fff}.landing-copy .btn.secondary:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07)}
+.chat-launcher{color:#050816;background:#fff}.chat-panel{border-color:rgba(255,255,255,.16)}.chat-panel>header{background:#0d1328;border-color:rgba(255,255,255,.1)}.chat-log{scrollbar-color:rgba(255,255,255,.22) transparent}.chat-bubble{border-color:rgba(255,255,255,.1);background:#10172d;color:#f8fafc}.chat-message.user .chat-bubble{color:#050816;background:#fff}.chat-bubble a,.chat-anime-preview em{color:#e5e7eb}.chat-anime-preview,.chat-suggestions button{border-color:rgba(255,255,255,.12)}.chat-anime-preview:hover,.chat-suggestions button:hover{border-color:rgba(255,255,255,.35)}.chat-input-row textarea:focus{border-color:rgba(255,255,255,.35)}.chat-input-row button{color:#050816;background:#fff}.chat-input-row button svg{color:#050816;stroke:#050816}
+.roulette-header .eyebrow,.rules-heading small,.stage-heading small,.roulette-result small,.roulette-history small,.chaos-summary small{color:#fff}.roulette-rules,.roulette-stage,.roulette-result{border-color:rgba(255,255,255,.12)}.roulette-arrow{color:#fff}.roulette-card.winner .poster{border-color:#fff;box-shadow:0 0 24px rgba(255,255,255,.12)}
+@media(hover:hover) and (pointer:fine){.anime-card:hover>a:first-of-type,.with-release-status:hover>a:first-of-type{border-color:rgba(255,255,255,.24)}}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AniReco AR monogram">
+  <rect width="64" height="64" rx="13" fill="#070B18"/>
+  <rect x="1" y="1" width="62" height="62" rx="12" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="2"/>
+  <path fill="#F8FAFC" fill-rule="evenodd" d="M8 48 21 15h8l11 33h-8l-2.4-8H19.3l-3 8H8Zm13.7-15h5.8l-2.7-9.2L21.7 33Z"/>
+  <path fill="#CBD5E1" fill-rule="evenodd" d="M32 15h13.2C53 15 58 19.2 58 25.6c0 4.9-2.7 8.3-7.1 9.8L59 48h-8.7l-7-11.2H40V48h-8V15Zm8 7v8h4.7c3.4 0 5.3-1.4 5.3-4.1 0-2.6-1.9-3.9-5.3-3.9H40Z"/>
+</svg>

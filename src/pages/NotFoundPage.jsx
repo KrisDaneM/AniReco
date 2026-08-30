@@ -1,0 +1,1 @@
+import { Link } from 'react-router-dom';import Brand from '../components/common/Brand';export default function NotFoundPage(){return <div className="not-found"><Brand/><span>404</span><h1>Lost between worlds.</h1><p>This route isn't in the AniReco catalog.</p><Link className="btn primary" to="/explore">Return to Explore</Link></div>}

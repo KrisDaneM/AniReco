@@ -1,0 +1,96 @@
+/* Targeted Discover and brand polish. Loaded after the original responsive rules. */
+.brand {
+  gap: 0;
+  letter-spacing: -1.1px;
+}
+.brand > span {
+  display: inline-block;
+}
+
+.discover-page {
+  container-type: inline-size;
+}
+.discover-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(12px, 1.25vw, 18px);
+}
+.discover-grid .anime-card {
+  max-width: 100%;
+  min-width: 0;
+}
+.anime-card-info {
+  display: grid;
+  grid-template-rows: minmax(31px, auto) 18px;
+  align-content: start;
+  min-width: 0;
+}
+.anime-title {
+  overflow-wrap: anywhere;
+  transition: color 0.22s var(--ease);
+}
+.anime-meta {
+  min-height: 18px;
+}
+.anime-card > a:first-of-type {
+  transition:
+    border-color 0.22s var(--ease),
+    box-shadow 0.22s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .anime-card:hover > a:first-of-type {
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 8px 24px rgba(3, 5, 17, 0.32);
+  }
+  .anime-card:hover .anime-title {
+    color: #fff;
+  }
+}
+.load-more {
+  width: max-content;
+  min-width: 120px;
+  margin: 32px auto 8px;
+}
+.pagination-error {
+  text-align: center;
+  color: #ff9abb;
+  font-size: 12px;
+  margin: 20px 0 0;
+}
+
+@container (max-width:1300px) {
+  .discover-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@container (max-width:950px) {
+  .discover-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1279px) and (min-width: 768px) {
+  .sidebar > .brand {
+    font-size: 14px;
+    letter-spacing: -0.8px;
+    margin-inline: auto;
+  }
+  .sidebar > .brand span {
+    display: inline-block;
+  }
+}
+@media (max-width: 767px) {
+  .mobile-header .brand svg {
+    display: none;
+  }
+  .discover-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .discover-grid {
+    gap: 10px;
+  }
+  .discover-grid .anime-title {
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,199 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.mood-page {
+  container-type: inline-size;
+}
+.mood-results-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 24px 4px 15px;
+}
+.mood-results-header h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.mood-results-header p {
+  margin: 5px 0 0;
+  color: var(--text2);
+  font-size: 10px;
+}
+.mood-results-header > div > small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 9px;
+}
+.mood-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.mood-filters label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.mood-filters select {
+  height: 34px;
+  min-width: 120px;
+  padding: 0 28px 0 9px;
+  border: 1px solid #242b48;
+  border-radius: 7px;
+  background: #080d1e;
+  color: #dce1ee;
+  font-size: 10px;
+}
+.mood-anime-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(12px, 1.25vw, 18px);
+}
+.status-badge {
+  position: absolute;
+  z-index: 3;
+  top: 7px;
+  left: 7px;
+  max-width: calc(100% - 42px);
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: rgba(5, 8, 22, 0.88);
+  backdrop-filter: blur(6px);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 8px rgba(2, 4, 14, 0.28);
+}
+.status-releasing {
+  color: #67e8cf;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+.status-finished {
+  color: #a9b9ff;
+  border-color: rgba(59, 130, 246, 0.3);
+}
+.status-not_yet_released {
+  color: #60a5fa;
+  border-color: rgba(59, 130, 246, 0.32);
+}
+.status-hiatus {
+  color: #f7bd54;
+  border-color: rgba(245, 158, 11, 0.34);
+}
+.status-cancelled {
+  color: #f28b95;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.status-unknown {
+  color: #aab2c8;
+  border-color: rgba(170, 178, 200, 0.2);
+}
+.with-release-status .anime-meta {
+  align-items: center;
+}
+.with-release-status .anime-score {
+  min-width: 0;
+}
+.with-release-status .release-year {
+  margin-left: auto;
+  color: #9ea7c0;
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+}
+.with-release-status .heart {
+  top: 5px;
+}
+.with-release-status:hover > a:first-of-type {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.mood-pagination-error,
+.mood-end {
+  margin: 24px auto 5px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+}
+.mood-pagination-error button {
+  margin-left: 8px;
+  padding: 0;
+  background: none;
+  color: #f06ab5;
+  text-decoration: underline;
+}
+.mood-page .load-more {
+  display: flex;
+  margin-top: 30px;
+}
+.mood-end {
+  color: #7d86a2;
+}
+@container (max-width:1300px) {
+  .mood-anime-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@container (max-width:950px) {
+  .mood-anime-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .mood-results-header {
+    align-items: start;
+    flex-direction: column;
+  }
+  .mood-filters {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .mood-filters label {
+    flex: 1;
+    min-width: 0;
+  }
+  .mood-filters select {
+    width: 100%;
+    min-width: 0;
+  }
+  .mood-anime-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .status-badge {
+    top: 6px;
+    left: 6px;
+    height: 19px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .mood-anime-grid {
+    gap: 10px;
+  }
+  .mood-filters {
+    gap: 6px;
+  }
+  .mood-filters select {
+    font-size: 9px;
+  }
+}

@@ -1,0 +1,633 @@
+.landing {
+  --art-x: 0px;
+  --art-y: 0px;
+  --text-x: 0px;
+  --text-y: 0px;
+  --headline-scroll: 0px;
+  --buttons-scroll: 0px;
+  --hero-opacity: 1;
+  --scroll-scale: 1;
+  --scroll-shade: 0;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: clip;
+  background: #050816;
+}
+.landing-art,
+.landing-shade,
+.landing-intro-dark,
+.landing-ring-light,
+.landing-horizon-light,
+.landing-color-wash,
+.landing-scroll-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.landing-art {
+  z-index: -7;
+  inset: -8px;
+  overflow: hidden;
+  background: #050816;
+  transform: translate3d(var(--art-x), var(--art-y), 0)
+    scale(var(--scroll-scale));
+}
+.landing-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 65% center;
+  transform-origin: 70% 50%;
+  animation: artBreathe 20s ease-in-out infinite;
+}
+.landing-shade {
+  z-index: -6;
+  background:
+    linear-gradient(
+      90deg,
+      #050816 0%,
+      rgba(5, 8, 22, 0.99) 18%,
+      rgba(5, 8, 22, 0.9) 35%,
+      rgba(5, 8, 22, 0.45) 52%,
+      rgba(5, 8, 22, 0.08) 70%,
+      transparent 84%
+    ),
+    linear-gradient(
+      0deg,
+      #050816 0%,
+      rgba(5, 8, 22, 0.72) 5%,
+      rgba(5, 8, 22, 0.15) 24%,
+      transparent 46%
+    );
+}
+.landing-intro-dark {
+  z-index: -2;
+  background: #050816;
+  opacity: 0.25;
+  animation: introDark 1.2s 40ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.landing-ring-light {
+  z-index: -5;
+  background: radial-gradient(ellipse at 72% 34%, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025) 28%, transparent 61%);
+  animation: lightBreathe 9s ease-in-out infinite;
+}
+.landing-horizon-light {
+  z-index: -5;
+  background: radial-gradient(ellipse at 69% 70%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02) 31%, transparent 63%);
+  animation: lightBreathe 11s 1.5s ease-in-out infinite;
+}
+.landing-color-wash {
+  z-index: -4;
+  background: linear-gradient(
+    120deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.012),
+    rgba(255, 255, 255, 0.025),
+    rgba(255, 255, 255, 0.012),
+    transparent 92%
+  );
+  background-size: 180% 180%;
+  animation: colorWash 21s ease-in-out infinite alternate;
+}
+.landing-scroll-shade {
+  z-index: -1;
+  background: #050816;
+  opacity: var(--scroll-shade);
+}
+.landing header {
+  position: relative;
+  z-index: 5;
+  height: 104px;
+  padding: 0 clamp(28px, 5vw, 80px);
+  display: flex;
+  align-items: center;
+}
+.landing header .brand {
+  opacity: 0;
+  transform: translateY(-8px);
+  animation: headerIn 0.65s 80ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.landing header .brand strong {
+  display: inline-block;
+  opacity: 0;
+  animation: recoIn 0.4s 150ms ease forwards;
+}
+.landing main {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100svh - 104px);
+  display: flex;
+  align-items: center;
+  padding: 20px clamp(28px, 5vw, 80px) 72px;
+}
+.landing-copy {
+  width: min(780px, 56vw);
+  max-width: 100%;
+  opacity: var(--hero-opacity);
+  transform: translate3d(var(--text-x), var(--text-y), 0);
+}
+.landing-copy h1 {
+  font-size: clamp(4.5rem, 6vw, 7.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  margin: 0;
+  text-shadow: 0 4px 18px rgba(2, 4, 14, 0.42);
+  transform: translateY(var(--headline-scroll));
+}
+.hero-line-mask {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  padding-bottom: 0.055em;
+  margin-bottom: -0.055em;
+}
+.hero-line {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  font-style: normal;
+  opacity: 0;
+  transform: translateY(115%);
+  filter: blur(6px);
+  animation: lineReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-line-mask:nth-child(1) .hero-line {
+  animation-delay: 300ms;
+}
+.hero-line-mask:nth-child(2) .hero-line {
+  animation-delay: 430ms;
+}
+.hero-line-mask:nth-child(3) .hero-line {
+  animation-delay: 560ms;
+}
+.gradient-text {
+  white-space: nowrap;
+  color: #fff;
+  background: none;
+  filter: blur(6px);
+  animation: accentReveal 0.92s 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.landing-copy .button-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: clamp(24px, 2vw, 30px);
+  translate: 0 var(--buttons-scroll);
+}
+.landing-copy .btn {
+  position: relative;
+  overflow: hidden;
+  min-width: 184px;
+  min-height: 50px;
+  border-radius: 11px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  animation: buttonIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.landing-copy .btn:first-child {
+  animation-delay: 830ms;
+}
+.landing-copy .btn:nth-child(2) {
+  animation-delay: 900ms;
+}
+.landing-copy .btn svg {
+  width: 15px;
+  transition: transform 0.24s var(--ease);
+}
+.landing-copy .btn.primary {
+  background-size: 180% 100%;
+  animation:
+    buttonIn 0.55s 830ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    primaryIdle 12s 1.4s ease-in-out infinite alternate;
+}
+.landing-copy .btn.primary:after {
+  content: "";
+  position: absolute;
+  inset: -30% auto -30% -45%;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  transform: skewX(-18deg) translateX(-180%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.landing-copy .btn.primary:hover {
+  transform: translateY(-3px) scale(1.015);
+  filter: brightness(1.06);
+}
+.landing-copy .btn.primary:hover:after {
+  transform: skewX(-18deg) translateX(520%);
+}
+.landing-copy .btn:hover svg {
+  transform: translateX(4px);
+}
+.landing-copy .btn.secondary {
+  background: rgba(8, 12, 28, 0.7);
+  transition:
+    transform 0.24s var(--ease),
+    border-color 0.24s var(--ease),
+    background-color 0.24s var(--ease);
+}
+.landing-copy .btn.secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.07);
+}
+.landing-copy .btn:active {
+  transform: scale(0.97);
+}
+.landing.intro-complete .landing-copy .btn {
+  opacity: 1;
+  transform: none;
+}
+.landing.intro-complete .landing-copy .btn.secondary {
+  animation: none;
+}
+.landing.intro-complete .landing-copy .btn.primary {
+  animation: primaryIdle 12s ease-in-out infinite alternate;
+}
+.landing.intro-complete .landing-copy .btn.primary:hover {
+  transform: translateY(-3px) scale(1.015);
+}
+.landing.intro-complete .landing-copy .btn.secondary:hover {
+  transform: translateY(-2px);
+}
+.landing.intro-complete .landing-copy .btn:active {
+  transform: scale(0.97);
+}
+.shooting-light {
+  position: absolute;
+  z-index: -2;
+  top: 16%;
+  right: 32%;
+  width: 72px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(226, 214, 255, 0.5),
+    transparent
+  );
+  opacity: 0;
+  transform: rotate(-28deg) translate3d(-40px, 0, 0);
+  animation: shootingLight 18s 7s ease-in-out infinite;
+}
+.atmosphere-points {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+}
+.atmosphere-points i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #dcb8ff;
+  opacity: 0.1;
+  animation: pointFade 6s ease-in-out infinite;
+}
+.atmosphere-points i:nth-child(1) {
+  left: 58%;
+  top: 16%;
+  animation-delay: 0.7s;
+}
+.atmosphere-points i:nth-child(2) {
+  left: 67%;
+  top: 25%;
+  animation-delay: 2.1s;
+  animation-duration: 8s;
+}
+.atmosphere-points i:nth-child(3) {
+  left: 79%;
+  top: 14%;
+  animation-delay: 4s;
+  animation-duration: 7s;
+}
+.atmosphere-points i:nth-child(4) {
+  left: 88%;
+  top: 34%;
+  animation-delay: 1.3s;
+  animation-duration: 9s;
+}
+.atmosphere-points i:nth-child(5) {
+  left: 72%;
+  top: 42%;
+  animation-delay: 3.2s;
+  animation-duration: 7.5s;
+}
+.landing.leaving .landing-copy,
+.landing.leaving header {
+  animation: contentExit 0.55s var(--ease) forwards;
+}
+.landing.leaving .landing-art {
+  transition: transform 0.6s var(--ease);
+  transform: translate3d(var(--art-x), var(--art-y), 0) scale(1.035);
+}
+@keyframes artBreathe {
+  0%,
+  100% {
+    transform: scale(1.015);
+  }
+  50% {
+    transform: scale(1.025);
+  }
+}
+@keyframes introDark {
+  to {
+    opacity: 0.08;
+  }
+}
+@keyframes lightBreathe {
+  0%,
+  100% {
+    opacity: 0.58;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes colorWash {
+  from {
+    background-position: 25% 40%;
+  }
+  to {
+    background-position: 80% 60%;
+  }
+}
+@keyframes headerIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes recoIn {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lineReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+@keyframes accentReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+@keyframes buttonIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes primaryIdle {
+  from {
+    background-position: 0 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+@keyframes pointFade {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes shootingLight {
+  0%,
+  94% {
+    opacity: 0;
+    transform: rotate(-28deg) translate3d(-40px, 0, 0);
+  }
+  95% {
+    opacity: 0.12;
+  }
+  98% {
+    opacity: 0.38;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-28deg) translate3d(100px, 0, 0);
+  }
+}
+@keyframes contentExit {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@media (max-width: 1000px) {
+  .landing-art img {
+    object-position: 62% center;
+  }
+  .landing-shade {
+    background:
+      linear-gradient(
+        90deg,
+        #050816 0%,
+        rgba(5, 8, 22, 0.97) 25%,
+        rgba(5, 8, 22, 0.74) 48%,
+        rgba(5, 8, 22, 0.16) 74%
+      ),
+      linear-gradient(
+        0deg,
+        #050816 0%,
+        rgba(5, 8, 22, 0.65) 7%,
+        transparent 40%
+      );
+  }
+  .landing-copy {
+    width: min(700px, 76vw);
+  }
+  .landing-copy h1 {
+    font-size: clamp(64px, 8vw, 78px);
+  }
+}
+@media (max-width: 767px) {
+  .landing {
+    min-height: max(100svh, 650px);
+  }
+  .landing-art {
+    inset: -4px;
+    transform: none;
+  }
+  .landing-art img {
+    object-position: 65% center;
+    animation-duration: 25s;
+  }
+  .landing-shade {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5, 8, 22, 0.86) 0%,
+        rgba(5, 8, 22, 0.66) 35%,
+        rgba(5, 8, 22, 0.54) 65%,
+        #050816 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(5, 8, 22, 0.92) 0%,
+        rgba(5, 8, 22, 0.62) 64%,
+        rgba(5, 8, 22, 0.2) 100%
+      );
+  }
+  .landing-ring-light,
+  .landing-horizon-light {
+    opacity: 0.62;
+    animation: none;
+  }
+  .landing-color-wash {
+    animation-duration: 28s;
+  }
+  .shooting-light {
+    display: none;
+  }
+  .landing header {
+    height: 76px;
+    padding: 0 20px;
+  }
+  .landing main {
+    min-height: calc(max(100svh, 650px) - 76px);
+    padding: 45px 20px 76px;
+    align-items: center;
+  }
+  .landing-copy {
+    width: 100%;
+    max-width: 570px;
+    transform: none;
+  }
+  .landing-copy h1 {
+    font-size: clamp(48px, 13vw, 68px);
+  }
+  .hero-line {
+    filter: none;
+  }
+  .gradient-text {
+    filter: none;
+  }
+  .atmosphere-points {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .landing {
+    min-height: max(100svh, 680px);
+  }
+  .landing-art img {
+    object-position: 63% center;
+  }
+  .landing main {
+    min-height: calc(max(100svh, 680px) - 76px);
+    padding-top: 34px;
+  }
+  .landing-copy .button-row {
+    display: grid;
+    max-width: 360px;
+  }
+  .landing-copy .btn {
+    width: 100%;
+    min-width: 0;
+  }
+  .landing-copy h1 {
+    font-size: clamp(44px, 12.5vw, 60px);
+  }
+  .hero-line {
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .gradient-text {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .landing header,
+  .landing main {
+    padding-inline: 16px;
+  }
+  .landing-copy h1 {
+    font-size: clamp(42px, 13vw, 48px);
+  }
+  .landing-copy .btn {
+    min-height: 46px;
+  }
+}
+@media (max-height: 700px) and (min-width: 768px) {
+  .landing {
+    min-height: 720px;
+  }
+  .landing main {
+    min-height: 616px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .landing {
+    min-height: 620px;
+  }
+  .landing main {
+    min-height: 544px;
+    padding-top: 18px;
+    align-items: flex-start;
+  }
+  .landing-copy h1 {
+    font-size: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-art,
+  .landing-art img,
+  .landing-intro-dark,
+  .landing-ring-light,
+  .landing-horizon-light,
+  .landing-color-wash,
+  .landing header .brand,
+  .landing header .brand strong,
+  .hero-line,
+  .gradient-text,
+  .landing-copy .btn,
+  .shooting-light,
+  .atmosphere-points i {
+    animation: none !important;
+    transition: none !important;
+  }
+  .landing header .brand,
+  .landing header .brand strong,
+  .hero-line,
+  .landing-copy .btn {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .gradient-text {
+    color: #fff;
+    filter: none;
+  }
+  .shooting-light,
+  .atmosphere-points {
+    display: none;
+  }
+  .landing-copy,
+  .landing-copy h1,
+  .landing-copy .button-row {
+    transform: none;
+    translate: none;
+    opacity: 1;
+  }
+}
