@@ -1,11 +1,6 @@
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import process from 'node:process';
-
-const siteUrl = (process.env.SITE_URL || process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
-if (!/^https:\/\//i.test(siteUrl) || /localhost|127\.0\.0\.1/i.test(siteUrl)) {
-  throw new Error('Set SITE_URL to the deployed HTTPS origin before generating the sitemap.');
-}
+const siteUrl = 'https://anireco-eta.vercel.app';
 
 const routes = ['/', '/explore', '/discover', '/mood', '/match', '/compare', '/roulette'];
 const urls = routes.map(route => `  <url><loc>${siteUrl}${route}</loc></url>`).join('\n');

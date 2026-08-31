@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# Add the sitemap URL here after VITE_SITE_URL is configured and the sitemap is generated.
+Sitemap: https://anireco-eta.vercel.app/sitemap.xml

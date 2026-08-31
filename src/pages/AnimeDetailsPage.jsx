@@ -4,7 +4,7 @@ import { Heart, Play, Star, Users, Clock, Calendar, ChevronLeft, X } from 'lucid
 import { useAniList } from '../hooks/useAniList';
 import { getAnimeDetails } from '../services/anilist';
 import { storage } from '../storage/anirecoStorage';
-import { animeTitle, cleanText, imageUrl, statusLabel, formatLabel } from '../utils/helpers';
+import { cleanText, imageUrl, statusLabel, formatLabel } from '../utils/helpers';
 import Poster from '../components/common/Poster';
 import AnimeCard from '../components/anime/AnimeCard';
 import { ErrorState } from '../components/common/States';
@@ -27,10 +27,11 @@ export default function AnimeDetailsPage() {
   if (loading) return <><SEO title="Anime Details | AniReco" description="Explore anime details, characters, staff, related titles, and recommendations on AniReco." path={`/anime/${id}`}/><div className="details-loading skeleton"/></>;
   if (error || !anime) return <><SEO title="Anime Not Found | AniReco" description="This anime could not be loaded on AniReco." path={`/anime/${id}`} robots="noindex, follow"/><div className="page"><ErrorState message={error}/></div></>;
 
-  const title = animeTitle(anime);
+  const title = anime.title?.english || anime.title?.romaji || anime.title?.native || 'AniReco';
+  const seoDescription = `Explore ${title} on AniReco. See its rating, genres, status, episodes, characters, staff, related anime, and recommendations.`;
   const tabs = ['Overview', 'Characters', 'Staff', 'Related', 'Recommendations'];
   return <div className="details-page">
-    <SEO title={`${title} | AniReco`} description={`Explore ${title} on AniReco. See its rating, genres, status, episodes, characters, staff, related titles, and recommendations.`} path={`/anime/${anime.id}`} image={anime.bannerImage || imageUrl(anime)} type="article"/>
+    <SEO title={`${title} | AniReco`} description={seoDescription} path={`/anime/${anime.id}`} image={anime.bannerImage || imageUrl(anime)} imageAlt={`${title} anime artwork`} type="article"/>
     <section className="detail-hero" style={{ '--banner': anime.bannerImage ? `url(${anime.bannerImage})` : 'none', '--cover': anime.coverImage?.color || '#10172d' }}>
       <Link className="back" to="/explore"><ChevronLeft/> Back</Link>
       <div className="detail-layout"><Poster src={imageUrl(anime)} alt={`${title} anime poster`} loading="eager"/><div className="detail-copy">
