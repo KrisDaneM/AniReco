@@ -6,7 +6,7 @@ import ChatMessage from './ChatMessage';
 import { sendChatMessage } from '../../services/chatService';
 
 const STORAGE_KEY = 'anireco-chat-history';
-const GREETING = { id: 'greeting', role: 'assistant', content: "Yo! I'm Ani. Ask me about an anime, or tell me what you're in the mood for." };
+const GREETING = { id: 'greeting', role: 'assistant', content: "Hey! I'm AniReco Assistant. What's up?" };
 const SUGGESTIONS = ['Is One Piece finished?', 'Recommend something dark', "What's Solo Leveling rated?", 'Give me a romance anime'];
 
 function readHistory() {

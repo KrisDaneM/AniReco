@@ -142,7 +142,7 @@
   }
 }
 .chat-bubble {
-  max-width: 85%;
+  max-width: min(85%, 100%);
   padding: 9px 11px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 6px 12px 12px 12px;
@@ -152,6 +152,13 @@
   line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  word-break: normal;
+}
+.chat-bubble span,
+.chat-bubble a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 .chat-message.user .chat-bubble {
   border: 0;

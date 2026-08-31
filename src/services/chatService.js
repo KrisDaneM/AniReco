@@ -1,4 +1,5 @@
 export async function sendChatMessage(messages, context = {}, signal) {
+  const safeFailure = 'Something went wrong on my side. Try that again in a sec.';
   const response = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -8,14 +9,14 @@ export async function sendChatMessage(messages, context = {}, signal) {
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('application/json')) {
     console.error('[ANI CHAT] /api/chat returned a non-JSON response', { status: response.status, contentType });
-    throw new Error('The chat API is not available. Check the local API routing.');
+    throw new Error(safeFailure);
   }
   const payload = await response.json().catch(() => null);
-  if (!payload) throw new Error('The chat API returned an invalid response.');
+  if (!payload) throw new Error(safeFailure);
   if (!response.ok || payload.success !== true) {
     console.error('[ANI CHAT] Request failed', { status: response.status, error: payload.error || 'UNKNOWN_ERROR' });
-    throw new Error(payload.message || "Ani is taking a ramen break. Try again in a moment.");
+    throw new Error(payload.message || safeFailure);
   }
-  if (typeof payload.reply !== 'string' || !payload.reply.trim()) throw new Error('Ani returned an empty response.');
+  if (typeof payload.reply !== 'string' || !payload.reply.trim()) throw new Error(safeFailure);
   return payload;
 }
