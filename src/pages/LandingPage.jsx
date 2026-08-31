@@ -11,6 +11,7 @@ export default function LandingPage(){
     const root=landingRef.current;
     if(!root)return;
     const finePointer=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const compact=window.matchMedia('(max-width: 767px)').matches;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let pointerFrame=0,scrollFrame=0,running=false;
     const introTimer=window.setTimeout(()=>root.classList.add('intro-complete'),1500);
@@ -23,9 +24,9 @@ export default function LandingPage(){
     };
     const move=event=>{if(!finePointer||reduced)return;target.x=event.clientX/window.innerWidth*2-1;target.y=event.clientY/window.innerHeight*2-1;if(!running){running=true;pointerFrame=window.requestAnimationFrame(renderPointer)}};
     const leave=()=>{target.x=0;target.y=0;if(!running){running=true;pointerFrame=window.requestAnimationFrame(renderPointer)}};
-    const scroll=()=>{if(reduced)return;window.cancelAnimationFrame(scrollFrame);scrollFrame=window.requestAnimationFrame(()=>{const progress=Math.min(window.scrollY/180,1);root.style.setProperty('--headline-scroll',`${progress*-20}px`);root.style.setProperty('--buttons-scroll',`${progress*-8}px`);root.style.setProperty('--hero-opacity',String(1-progress*.55));root.style.setProperty('--scroll-scale',String(1+progress*.018));root.style.setProperty('--scroll-shade',String(progress*.16))})};
-    window.addEventListener('pointermove',move,{passive:true});window.addEventListener('pointerleave',leave);window.addEventListener('scroll',scroll,{passive:true});
-    return()=>{window.clearTimeout(introTimer);window.removeEventListener('pointermove',move);window.removeEventListener('pointerleave',leave);window.removeEventListener('scroll',scroll);window.cancelAnimationFrame(pointerFrame);window.cancelAnimationFrame(scrollFrame)};
+    const scroll=()=>{if(reduced||compact)return;window.cancelAnimationFrame(scrollFrame);scrollFrame=window.requestAnimationFrame(()=>{const progress=Math.min(window.scrollY/180,1);root.style.setProperty('--headline-scroll',`${progress*-20}px`);root.style.setProperty('--buttons-scroll',`${progress*-8}px`);root.style.setProperty('--hero-opacity',String(1-progress*.55));root.style.setProperty('--scroll-scale',String(1+progress*.018));root.style.setProperty('--scroll-shade',String(progress*.16))})};
+    if(finePointer&&!reduced){window.addEventListener('pointermove',move,{passive:true});window.addEventListener('pointerleave',leave)}if(!compact)window.addEventListener('scroll',scroll,{passive:true});
+    return()=>{window.clearTimeout(introTimer);if(finePointer&&!reduced){window.removeEventListener('pointermove',move);window.removeEventListener('pointerleave',leave)}if(!compact)window.removeEventListener('scroll',scroll);window.cancelAnimationFrame(pointerFrame);window.cancelAnimationFrame(scrollFrame)};
   },[]);
 
   const enter=event=>{event.preventDefault();landingRef.current?.classList.add('leaving');window.setTimeout(()=>navigate('/explore'),560)};

@@ -117,12 +117,21 @@
     backdrop-filter: blur(14px);
   }
   .bottom-nav a {
+    min-width: 0;
+    min-height: 52px;
+    padding-inline: 2px;
     display: grid;
     place-content: center;
     justify-items: center;
     gap: 3px;
     color: #78829d;
     font-size: 8px;
+    text-align: center;
+  }
+  .bottom-nav a span {
+    max-width: 100%;
+    line-height: 1.15;
+    overflow-wrap: break-word;
   }
   .bottom-nav a svg {
     font-size: 18px;
@@ -165,6 +174,15 @@
     gap: 10px;
     padding: 0 14px;
     font-size: 12px;
+    min-width: 0;
+  }
+  .mobile-menu nav a svg {
+    flex: none;
+  }
+  .mobile-menu nav a span {
+    min-width: 0;
+    line-height: 1.25;
+    overflow-wrap: break-word;
   }
   .mobile-menu nav a.active {
     border-color: rgba(255, 255, 255, 0.35);
@@ -196,6 +214,21 @@
     border-left: 0;
     border-right: 0;
     padding-inline: 14px;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(144px, 42vw);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 14px;
+    scroll-snap-type: inline proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .category-row::-webkit-scrollbar {
+    display: none;
+  }
+  .category-row button {
+    scroll-snap-align: start;
   }
   .anime-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -335,6 +368,7 @@
   .category-row {
     margin-inline: -10px;
     padding-inline: 10px;
+    grid-auto-columns: minmax(142px, 46vw);
   }
   .hero-content {
     padding: 20px 15px;

@@ -470,7 +470,7 @@
   }
   .landing-art img {
     object-position: 65% center;
-    animation-duration: 25s;
+    animation: none;
   }
   .landing-shade {
     background:
@@ -494,7 +494,7 @@
     animation: none;
   }
   .landing-color-wash {
-    animation-duration: 28s;
+    animation: none;
   }
   .shooting-light {
     display: none;
